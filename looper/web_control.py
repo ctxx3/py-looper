@@ -1,6 +1,5 @@
 from flask import Flask, request, render_template
-import threading
-from waitress import serve  # Added import
+from waitress import serve
 
 def web_control(loop_station):
     app = Flask(__name__)
@@ -14,6 +13,7 @@ def web_control(loop_station):
          'toggle2': lambda: loop_station.toggle_track(1),
          'toggle3': lambda: loop_station.toggle_track(2),
          'stop': lambda: loop_station.stop_recording(),
+         'clear': lambda: loop_station.clear_recordings(),
          'bpm_up': lambda: loop_station.change_bpm(loop_station.bpm + 5),
          'bpm_down': lambda: loop_station.change_bpm(max(60, loop_station.bpm - 5)),
          'metronome': lambda: loop_station.toggle_metronome(),
@@ -27,5 +27,6 @@ def web_control(loop_station):
                 commands[cmd]()
         return render_template("index.html")
     
-    # Production ready: use Waitress WSGI server
-    serve(app, host="0.0.0.0", port=5000)
+    # Reachable (without a login) by anyone on the local network.
+    # Not port 5000: macOS AirPlay already listens there.
+    serve(app, host="0.0.0.0", port=8080)

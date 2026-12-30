@@ -27,6 +27,12 @@ uv sync
 uv run looper
 ```
 
+- **Web:** open `http://<your-ip>:8080`. There is no login, so only run it on a network you trust.
+- **Keyboard:** needs root on macOS and Linux (`sudo .venv/bin/looper`). Keys are captured system-wide, even when another window has focus.
+- **GPIO (Raspberry Pi):** needs the `pigpiod` daemon running.
+
+Clear the recordings before changing the BPM: they are tied to the loop length.
+
 Enjoy creating your loops!
 
 ## Credits
