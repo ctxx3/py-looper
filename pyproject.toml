@@ -3,7 +3,7 @@ name = "looper"
 version = "0.1.0"
 description = "A simple loop station with web and Raspberry Pi GPIO controls"
 readme = "README.md"
-license = "GPL-3.0-or-later"
+license = "MIT"
 license-files = ["LICENSE"]
 requires-python = ">=3.10"
 dependencies = [
