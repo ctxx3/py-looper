@@ -49,6 +49,12 @@ class LoopStationTest(unittest.TestCase):
         self.play(1, value=0.5)
         self.assertFalse(self.ls.tracks[0].any())
 
+    def test_bundled_click_loads_and_pitch_shift_shortens_it(self):
+        low = self.ls.load_metronome()
+        high = self.ls.load_metronome(pitch_shift=1.2)
+        self.assertGreater(np.abs(low).max(), 0.5)
+        self.assertAlmostEqual(len(low) / len(high), 1.2, places=3)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -5,14 +5,12 @@ description = "A simple loop station with keyboard, web and Raspberry Pi GPIO co
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
-    "audioop-lts; python_version >= '3.13'", # pydub needs audioop, removed from the stdlib in 3.13
     "flask",
     "gpiozero; sys_platform == 'linux'",
     "keyboard",
     "numpy",
     "pigpio; sys_platform == 'linux'",
     "pyaudio",
-    "pydub",
     "waitress",
 ]
 
