@@ -1,12 +1,13 @@
+import argparse
 import threading
 import time
 
 from looper.loopstation import LoopStation
 
 
-def start_control_thread(label, control_func, loop_station):
+def start_control_thread(label, control_func, *args):
     try:
-        thread = threading.Thread(target=control_func, args=(loop_station,))
+        thread = threading.Thread(target=control_func, args=args)
         thread.daemon = True
         thread.start()
         print(f"{label} enabled")
@@ -15,6 +16,15 @@ def start_control_thread(label, control_func, loop_station):
 
 
 def main():
+    parser = argparse.ArgumentParser(prog="looper")
+    parser.add_argument(
+        "--host", default="localhost", help="web page address (default: %(default)s)"
+    )
+    parser.add_argument(
+        "--port", type=int, default=8080, help="web page port (default: %(default)s)"
+    )
+    args = parser.parse_args()
+
     loop_station = LoopStation(bpm=120, beats_per_loop=8)
 
     try:
@@ -27,7 +37,9 @@ def main():
     try:
         from looper import web_control
 
-        start_control_thread("Web control", web_control.web_control, loop_station)
+        start_control_thread(
+            "Web control", web_control.web_control, loop_station, args.host, args.port
+        )
     except ImportError:
         print("web_control not available")
 

@@ -2,7 +2,7 @@ from flask import Flask, render_template, request
 from waitress import serve
 
 
-def web_control(loop_station):
+def web_control(loop_station, host, port):
     app = Flask(__name__)
 
     commands = {
@@ -27,4 +27,8 @@ def web_control(loop_station):
                 commands[cmd]()
         return render_template("index.html")
 
-    serve(app, host="0.0.0.0", port=8080)
+    print(f"Starting web page on http://{host}:{port}")
+    try:
+        serve(app, host=host, port=port)
+    except Exception as e:
+        print("Web control error:", e)
