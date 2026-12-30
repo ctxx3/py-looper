@@ -1,13 +1,7 @@
-import sys
 import os
 import threading
 import time
 from looper.loopstation import LoopStation
-
-def add_project_root_to_path():
-    project_root = os.path.abspath(os.path.join(os.path.dirname(__file__), '.'))
-    if project_root not in sys.path:
-        sys.path.insert(0, project_root)
 
 def start_control_thread(label, control_func, loop_station):
     try:
@@ -19,7 +13,6 @@ def start_control_thread(label, control_func, loop_station):
         print(f"Error starting {label.lower()}:", e)
 
 def main():
-    add_project_root_to_path()
     loop_station = LoopStation(bpm=120, beats_per_loop=8)
     
     # Keyboard control

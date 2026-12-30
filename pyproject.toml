@@ -1,0 +1,27 @@
+[project]
+name = "looper"
+version = "0.1.0"
+description = "A simple loop station with keyboard, web and Raspberry Pi GPIO controls"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "audioop-lts; python_version >= '3.13'", # pydub needs audioop, removed from the stdlib in 3.13
+    "flask",
+    "gpiozero; sys_platform == 'linux'",
+    "keyboard",
+    "numpy",
+    "pigpio; sys_platform == 'linux'",
+    "pyaudio",
+    "pydub",
+    "waitress",
+]
+
+[project.scripts]
+looper = "looper.__main__:main"
+
+[build-system]
+requires = ["uv_build>=0.14.0,<0.15"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-root = ""
