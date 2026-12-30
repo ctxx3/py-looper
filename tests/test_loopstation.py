@@ -12,7 +12,9 @@ FRAMES = 1024
 
 class LoopStationTest(unittest.TestCase):
     def setUp(self):
-        with patch.object(LoopStation, "load_metronome", return_value=np.ones(100, dtype=np.float32)):
+        with patch.object(
+            LoopStation, "load_metronome", return_value=np.ones(100, dtype=np.float32)
+        ):
             self.ls = LoopStation(bpm=120, beats_per_loop=8)
 
     def play(self, buffers, value=0.0):
@@ -24,8 +26,8 @@ class LoopStationTest(unittest.TestCase):
         out = self.play(400)
         for beat in range(16):
             start = beat * 22050
-            self.assertTrue(out[start:start + 100].all())
-            self.assertFalse(out[start + 100:start + 22050].any())
+            self.assertTrue(out[start : start + 100].all())
+            self.assertFalse(out[start + 100 : start + 22050].any())
 
     def test_recording_wraps_and_plays_back(self):
         self.ls.metronome_enabled = False
