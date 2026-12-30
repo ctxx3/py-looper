@@ -1,7 +1,9 @@
 import os
 import threading
 import time
+
 from looper.loopstation import LoopStation
+
 
 def start_control_thread(label, control_func, loop_station):
     try:
@@ -12,36 +14,38 @@ def start_control_thread(label, control_func, loop_station):
     except Exception as e:
         print(f"Error starting {label.lower()}:", e)
 
+
 def main():
     loop_station = LoopStation(bpm=120, beats_per_loop=8)
-    
-    # Keyboard control
-    if os.name != 'nt' and os.geteuid() != 0:
+
+    if os.name != "nt" and os.geteuid() != 0:
         print("Keyboard control requires root privileges; skipping")
     else:
         try:
             from looper import keyboard_control
-            start_control_thread("Keyboard control", keyboard_control.keyboard_control, loop_station)
+
+            start_control_thread(
+                "Keyboard control", keyboard_control.keyboard_control, loop_station
+            )
         except ImportError:
             print("keyboard_control not available")
         except Exception as e:
             print("Error in keyboard control:", e)
-    
-    # GPIO control
+
     try:
         from looper import gpio_control
+
         start_control_thread("GPIO control", gpio_control.gpio_control, loop_station)
     except ImportError:
         print("gpio_control not available")
-    
-    # Web control
+
     try:
         from looper import web_control
+
         start_control_thread("Web control", web_control.web_control, loop_station)
     except ImportError:
         print("web_control not available")
-    
-    # Run until loop_station stops
+
     try:
         while loop_station.is_running:
             time.sleep(0.1)
@@ -49,6 +53,7 @@ def main():
         pass
     finally:
         loop_station.shutdown()
+
 
 if __name__ == "__main__":
     main()

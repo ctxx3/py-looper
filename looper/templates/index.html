@@ -6,7 +6,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Looper Web Control</title>
     <style>
-        /* Dark mode mobile-first styling */
         html, body {
             margin: 0;
             padding: 0;
@@ -102,11 +101,6 @@
         button.danger { border-color: rgba(231, 76, 60, 0.7); }
         button.danger:hover { background: rgba(231, 76, 60, 0.15); }
 
-        /* .active {
-            background: rgba(255, 255, 255, 0.15) !important;
-            border-width: 3px !important;
-        } */
-
         #status {
             text-align: center;
             margin-top: 15px;
@@ -188,7 +182,6 @@
             buttons.forEach(button => {
                 button.addEventListener('click', function() {
                     const command = this.getAttribute('data-command');
-                    // Immediate visual feedback (toggle state applied instantly for toggle commands)
                     if (command === 'metronome' || command.startsWith('toggle')) {
                         this.classList.toggle('active');
                     } else {

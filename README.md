@@ -33,6 +33,16 @@ Clear the recordings before changing the BPM: they are tied to the loop length.
 
 Enjoy creating your loops!
 
+## Development
+
+Code style is handled by [Ruff](https://docs.astral.sh/ruff/), with the rules in `pyproject.toml`. Before committing, run:
+
+```bash
+uv run ruff format
+uv run ruff check --fix
+uv run python -m unittest discover tests
+```
+
 ## Credits
 
 - **Metronome Sound:** [Metronome](https://pixabay.com/sound-effects/metronome-85688/) by Druminfected (Freesound). Free to use, with credit appreciated.
