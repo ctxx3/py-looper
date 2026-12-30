@@ -1,13 +1,14 @@
 [project]
 name = "looper"
 version = "0.1.0"
-description = "A simple loop station with keyboard, web and Raspberry Pi GPIO controls"
+description = "A simple loop station with web and Raspberry Pi GPIO controls"
 readme = "README.md"
+license = "GPL-3.0-or-later"
+license-files = ["LICENSE"]
 requires-python = ">=3.10"
 dependencies = [
     "flask",
     "gpiozero; sys_platform == 'linux'",
-    "keyboard",
     "numpy",
     "pigpio; sys_platform == 'linux'",
     "pyaudio",

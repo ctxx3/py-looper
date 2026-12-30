@@ -40,7 +40,7 @@ def gpio_control(loop_station):
 
     print("GPIO controls active. Waiting for button presses...")
     while loop_station.is_running:
-        # poll state so the leds also follow keyboard and web commands
+        # poll state so the leds also follow web commands
         led_record.value = loop_station.is_recording
         led_metro.value = loop_station.metronome_enabled
         time.sleep(0.1)

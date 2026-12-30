@@ -1,4 +1,3 @@
-import os
 import threading
 import time
 
@@ -17,20 +16,6 @@ def start_control_thread(label, control_func, loop_station):
 
 def main():
     loop_station = LoopStation(bpm=120, beats_per_loop=8)
-
-    if os.name != "nt" and os.geteuid() != 0:
-        print("Keyboard control requires root privileges; skipping")
-    else:
-        try:
-            from looper import keyboard_control
-
-            start_control_thread(
-                "Keyboard control", keyboard_control.keyboard_control, loop_station
-            )
-        except ImportError:
-            print("keyboard_control not available")
-        except Exception as e:
-            print("Error in keyboard control:", e)
 
     try:
         from looper import gpio_control
