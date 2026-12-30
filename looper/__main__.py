@@ -42,8 +42,13 @@ def main():
         print("web_control not available")
     
     # Run until loop_station stops
-    while loop_station.is_running:
-        time.sleep(0.1)
+    try:
+        while loop_station.is_running:
+            time.sleep(0.1)
+    except KeyboardInterrupt:
+        pass
+    finally:
+        loop_station.shutdown()
 
 if __name__ == "__main__":
     main()
