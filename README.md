@@ -12,8 +12,6 @@ A simple loop station app implemented in Python. Use the keyboard controls to re
 
 - **Python 3.10+** and [uv](https://docs.astral.sh/uv/)
 - **PortAudio:** Required to build PyAudio (`brew install portaudio` or `sudo apt install portaudio19-dev`).
-- **FFmpeg:** Required by the [pydub](https://github.com/jiaaro/pydub) package for audio processing.  
-  [Download FFmpeg](https://ffmpeg.org/download.html) and ensure it's added to your system's PATH.
 
 ## Installation
 

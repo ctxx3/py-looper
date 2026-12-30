@@ -3,7 +3,7 @@ import numpy as np
 import threading
 import time
 import os
-from pydub import AudioSegment
+import wave
 
 class LoopStation:
     def __init__(self, bpm=120, beats_per_loop=16, sample_rate=44100):
@@ -49,24 +49,15 @@ class LoopStation:
         )
     
     def load_metronome(self, pitch_shift=1.0):
-        """Load metronome.mp3 from a relative path and apply optional pitch shift"""
-        # use relative path based on this file's directory
-        metronome_path = os.path.join(os.path.dirname(__file__), 'audio', 'metronome.mp3')
-        audio = AudioSegment.from_mp3(metronome_path)
+        """Load metronome.wav (16-bit mono) and apply optional pitch shift"""
+        metronome_path = os.path.join(os.path.dirname(__file__), 'audio', 'metronome.wav')
+        with wave.open(metronome_path) as wav:
+            samples = np.frombuffer(wav.readframes(wav.getnframes()), dtype='<i2') / 32768
+            # Reading faster shifts the pitch up (and shortens the click)
+            step = pitch_shift * wav.getframerate() / self.sample_rate
         
-        if pitch_shift != 1.0:
-            # Reinterpreting the frame rate shifts the pitch (and shortens the click)
-            audio = audio._spawn(audio.raw_data, overrides={
-                'frame_rate': int(audio.frame_rate * pitch_shift)
-            })
-        # Match the output stream: mono at our sample rate
-        audio = audio.set_channels(1).set_frame_rate(self.sample_rate)
-        
-        # Convert to numpy array
-        samples = np.array(audio.get_array_of_samples(), dtype=np.float32)
-        
-        # Normalize to float32 range (-1.0 to 1.0)
-        return samples / np.float32(2.0**(8 * audio.sample_width - 1))
+        positions = np.arange(0, len(samples), step)
+        return np.interp(positions, np.arange(len(samples)), samples).astype(np.float32)
     
     def render_metronome(self):
         """Pre-render one loop of clicks, so beats land on the exact sample"""
